@@ -19,22 +19,20 @@ Use the built-in solvers or import a candidate from an external solver.
 
 ## Quick start
 
-[Request an authorized trial](docs/trial.md) · [Acceptance examples](docs/trial.md#acceptance)
+### [Request a trial and activate your offline license](docs/trial.md)
+
+1. **Request a trial and install the SDK.** Once your request is approved, the publisher sends you the wheel, dependency constraints, and checksum manifest. Follow the [installation guide](docs/install.md) to verify the files and install the SDK.
+2. **Register your device.** On the machine that will run the SDK, use the same system account and Python environment to run `python -m rydkit fingerprint > registration.json`. Email `registration.json`, the SDK distribution version, the features you need, and the requested trial duration privately to [miaoran@qhub.cn](mailto:miaoran@qhub.cn).
+3. **Load your license.** When you receive the license file, set `RYDKIT_LICENSE_FILE` to its absolute path in the environment that runs the SDK, for example `export RYDKIT_LICENSE_FILE=/absolute/path/to/customer-license.json`.
+4. **Verify licensed access.** For a full-feature trial, run `python examples/end_to_end.py` from the repository root. The example passes when it prints `feasible: True` and `objective: 2`. [More acceptance examples](docs/trial.md#acceptance)
 
 ### Installation
 
-Install the experimental **binary wheel with an offline signed license**, not source code.
-Version `0.1.0b1+licensed.4` targets **CPython 3.11 / Linux x86_64** and has only been
-validated on Ubuntu 24.04.2 (glibc 2.39). It is not a manylinux or cross-platform release.
-
-Obtain the wheel, `constraints-linux-cp311.txt`, `INSTALL.txt` and `SHA256SUMS` from the
-publisher, plus a separately issued customer license covering this version. The package is
-delivered privately after a [trial request](docs/trial.md) is approved; it is not published
-as a GitHub Release. Cloning this repository does not download the wheel or grant authorization.
+The experimental SDK wheel (`0.1.0b1+licensed.4`) targets **CPython 3.11 on Linux x86_64** and has been tested on Ubuntu 24.04.2 (glibc 2.39).
 
 Skip environment creation if `rydkit` already exists. Replace `RYDKIT_PREFIX` with the
 prefix reported by `conda env list` and confirm the interpreter paths before installing.
-Set `RYDKIT_PACKAGE_DIR` to the folder containing the four delivery files.
+Set `RYDKIT_PACKAGE_DIR` to the folder containing the SDK wheel and its accompanying files.
 
 ```bash
 conda create -n rydkit python=3.11 pip -y
@@ -53,9 +51,7 @@ export RYDKIT_LICENSE_FILE=/absolute/path/to/customer-license.json
 conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --version
 ```
 
-`compile` requires `reduce` and `simplify` authorization; the built-in solver also requires
-`solve`. License checks run locally without an authorization server. Dependencies may still
-need network access during installation. See the [installation and authorization guide](docs/install.md).
+The SDK checks your license locally. For the permissions each operation needs, see the [installation and authorization guide](docs/install.md).
 
 After the acceptance examples, [model your own scheduling problem](docs/sdk/from-your-problem.md), choose a route, check its size and interpret the recovered schedule.
 
@@ -150,7 +146,7 @@ See the [CLI guide](docs/sdk/cli.md) for a complete example, parameters and resu
 
 ## Selected results
 
-Figures summarize historical experiments, not new measurements of the licensed binary; see [data scope](assets/readme/README.md).
+The figures below summarize historical Rydkit experiments. [Benchmark data and methods](assets/readme/README.md)
 
 ### Reduction coverage
 
@@ -180,7 +176,7 @@ The benchmark covered **640 graphs** in four size groups (n1000, n3000, n5000 an
 
 Both configurations use the same 31 algorithm entries, rule parameters and Python verifier, with a 60-second simplification budget per graph. Vertex reduction is calculated from pooled counts as `1 − total kernel vertices / total original vertices`. Simplification time covers the full recorded run, including search, graph updates, verification and associated overhead. See the [summary by size](assets/readme/reduction/by-scale.csv), [summary by problem](assets/readme/reduction/by-problem.csv) and [statistical definitions](assets/readme/reduction/summary.json).
 
-To evaluate your SDK on the same inputs, run the example on a graph and compare its kernel vertex count with the historical value in the manifest. [640 UDGs and manifest (ZIP)](data/RydSAS_16routes_640instances_UDG.zip) · [Example script](examples/run_rydkit_dataset.py) · [Instructions and data terms](data/README.md#english)
+To evaluate your SDK on the same inputs, run the example on a graph and compare its kernel vertex count with the historical value in the manifest. [640 UDGs and manifest (ZIP)](data/RydSAS_16routes_640instances_UDG.zip) · [Example script](examples/run_rydkit_dataset.py) · [Dataset guide](data/README.md)
 
 #### Solving performance
 
@@ -235,16 +231,8 @@ Use the distribution version reported by `python -m rydkit --version`. For docum
 
 ## License
 
-Copyright © 2026 Beijing Zhongke Liangshu Technology Co., Ltd., the licensor.
+Copyright © 2026 Beijing Zhongke Liangshu Technology Co., Ltd.
 
-This repository provides documentation, examples and evaluation data. The core engine is distributed
-separately as a closed-source binary. The [PolyForm Strict 1.0.0](LICENSE) terms apply to
-the SDK source code and binary distributions. They do not restrict scripts you write
-yourself to call the SDK, and you may copy and adapt the files in `examples/` and
-`scripts/` as starting points for those scripts.
+The SDK uses the [PolyForm Strict 1.0.0 license](LICENSE). You may copy and adapt the scripts in `examples/` and `scripts/` for use with the SDK.
 
-The graphs and manifest are available for local noncommercial evaluation and publication of evaluation results. Redistribution and commercial use require prior written permission. [Dataset license](data/LICENSE)
-
-Obtain any additional authorization required for your use from the publisher.
-An offline license file is a technical authorization mechanism, not a commercial contract.
-For license inquiries, email [miaoran@qhub.cn](mailto:miaoran@qhub.cn); do not post license files in issues.
+The [dataset license](data/LICENSE) permits local noncommercial evaluation and publication of results. For redistribution or commercial use, request written permission from [miaoran@qhub.cn](mailto:miaoran@qhub.cn).

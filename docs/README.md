@@ -1,6 +1,6 @@
 # Documentation
 
-Chinese versions are available for the [project README](../README.zh-CN.md), the [reduction guide](sdk/reductions.zh-CN.md), the [simplification guide](sdk/simplification.zh-CN.md) and the [benchmark dataset instructions](../data/README.md#中文).
+Chinese versions are available for the [project README](../README.zh-CN.md), the [reduction guide](sdk/reductions.zh-CN.md) and the [simplification guide](sdk/simplification.zh-CN.md).
 
 [Project home](../README.md)
 
@@ -23,7 +23,7 @@ For installation, license or artifact errors, see [compatibility and troubleshoo
 - [Reduction methods and vertex-count comparisons](sdk/reductions.md)
 - [Preflight estimates and limits](sdk/preflight.md)
 - [Graph simplification and verification](sdk/simplification.md)
-- [Run the 640-graph simplification benchmark](../data/README.md#english)
+- [Run the 640-graph simplification benchmark](../data/README.md)
 - [Simplification policies and budgets](sdk/policies.md)
 - [Solver configuration and status](sdk/solvers.md)
 - [Python API reference](sdk/api.md)

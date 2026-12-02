@@ -18,21 +18,20 @@ Rydkit（Rydberg Toolkit）是一个 Python 工具包，将组合优化问题转
 
 ## 快速开始
 
-[申请授权试用](docs/trial.md) · [功能验收](docs/trial.md#acceptance)
+### [申请试用与离线授权](docs/trial.md)
+
+1. **申请并安装**。试用申请通过后，发布方会提供 wheel、依赖约束文件和校验清单。按[安装指南](docs/install.md)校验文件并安装 SDK。
+2. **登记设备**。在实际运行 SDK 的机器上，使用相同的系统账户和 Python 环境执行 `python -m rydkit fingerprint > registration.json`。将 `registration.json`、SDK 发行版本、所需功能和试用期限私下发送至 [miaoran@qhub.cn](mailto:miaoran@qhub.cn)。
+3. **加载许可证**。收到许可证后，在运行 SDK 的环境中设置 `RYDKIT_LICENSE_FILE`，使其指向许可证文件的绝对路径，例如 `export RYDKIT_LICENSE_FILE=/absolute/path/to/customer-license.json`。
+4. **验证授权**。全功能试用用户在仓库根目录运行 `python examples/end_to_end.py`。看到 `feasible: True` 和 `objective: 2` 即完成验收。[更多验收示例](docs/trial.md#acceptance)
 
 ### 安装
 
-安装实验性的**二进制 wheel＋离线签名授权**版本，不从源码安装。
-当前版本为 `0.1.0b1+licensed.4`，仅面向 **CPython 3.11 / Linux x86_64**，
-只在 Ubuntu 24.04.2（glibc 2.39）上验证过，不承诺 manylinux 或跨平台兼容。
-
-向发布方获取 wheel、`constraints-linux-cp311.txt`、`INSTALL.txt`、`SHA256SUMS`
-四个交付文件，以及单独签发、覆盖此版本的客户授权文件。安装包在[试用申请](docs/trial.md)通过后由发布方私下交付，
-不通过 GitHub Release 提供。克隆本仓库不会自动获得安装包或使用授权。
+实验版 SDK（`0.1.0b1+licensed.4`）以 wheel 形式交付，适用于 **Linux x86_64 上的 CPython 3.11**，已在 Ubuntu 24.04.2（glibc 2.39）上验证。
 
 已有 `rydkit` 环境时跳过创建步骤。将 `RYDKIT_PREFIX` 替换为 `conda env list`
 显示的实际环境路径，安装前确认打印的解释器路径一致。
-将 `RYDKIT_PACKAGE_DIR` 替换为四个交付文件所在的目录。
+将 `RYDKIT_PACKAGE_DIR` 替换为 SDK wheel 及配套文件所在的目录。
 
 ```bash
 conda create -n rydkit python=3.11 pip -y
@@ -51,11 +50,7 @@ export RYDKIT_LICENSE_FILE=/absolute/path/to/customer-license.json
 conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --version
 ```
 
-安装后可直接生成登记文件。请通过试用指南中的邮箱私下发送。默认试用期为 7 天。更换设备时需重新登记并申请授权。
-
-`compile` 需要 `reduce` 和 `simplify` 权限，内置求解还需要 `solve` 权限。
-授权校验在本地完成，不需要授权服务器；首次安装依赖仍可能需要联网。
-详细步骤见[二进制安装与离线授权](docs/install.md)。
+SDK 在本地校验授权。各操作所需权限见[安装与授权指南](docs/install.md)。
 
 安装验收后，继续阅读[从自己的问题出发](docs/sdk/from-your-problem.md)：从活动预约建模，选择路线、检查规模、调整预算并解释业务结果。
 
@@ -150,7 +145,7 @@ conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --help
 
 ## 代表性结果
 
-图表为历史实验摘要，并非当前授权二进制的重新测量，见[数据范围说明](assets/readme/README.md)。
+以下图表汇总了 Rydkit 历史实验的结果。[实验数据与方法](assets/readme/README.md)
 
 ### 规约覆盖
 
@@ -178,7 +173,7 @@ conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --help
 
 两种配置使用相同的 31 个算法入口、规则参数和 Python 验证实现，每张图的简化预算设为 60 秒。顶点缩减率按汇总顶点数计算，即 `1 − 简化后顶点总数 / 原图顶点总数`；简化时间按每次任务的完整耗时统计，涵盖搜索、图更新、验证及相关处理。数据见[按规模汇总](assets/readme/reduction/by-scale.csv)、[按问题汇总](assets/readme/reduction/by-problem.csv)和[统计口径](assets/readme/reduction/summary.json)。
 
-要在同一批输入上评测当前 SDK，可先用示例脚本运行一张图，再对照清单查看该图的历史核顶点数。[640 张 UDG 和清单（ZIP）](data/RydSAS_16routes_640instances_UDG.zip) · [示例脚本](examples/run_rydkit_dataset.py) · [运行说明与数据使用条款](data/README.md#中文)
+要在同一批输入上评测当前 SDK，可先用示例脚本运行一张图，再对照清单查看该图的历史核顶点数。[640 张 UDG 和清单（ZIP）](data/RydSAS_16routes_640instances_UDG.zip) · [示例脚本](examples/run_rydkit_dataset.py) · [数据使用说明（英文）](data/README.md)
 
 #### 求解效果
 
@@ -206,7 +201,7 @@ conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --help
 
 ## 文档
 
-中文文档包括本页、[规约指南](docs/sdk/reductions.zh-CN.md)、[图简化指南](docs/sdk/simplification.zh-CN.md)和[评测数据使用说明](data/README.md#中文)。
+中文指南包括[规约指南](docs/sdk/reductions.zh-CN.md)和[图简化指南](docs/sdk/simplification.zh-CN.md)。
 
 | 需求 | 指南或示例 |
 |---|---|
@@ -233,13 +228,8 @@ Beijing Zhongke Liangshu Technology Co., Ltd. *Rydkit (Rydberg Toolkit)* (0.1.0b
 
 ## 许可证
 
-版权所有 © 2026 Beijing Zhongke Liangshu Technology Co., Ltd.（许可方）。
+版权所有 © 2026 Beijing Zhongke Liangshu Technology Co., Ltd.
 
-本仓库提供文档、示例和评测数据，核心引擎以闭源二进制另行交付。
-[PolyForm Strict 1.0.0](LICENSE) 条款适用于 SDK 的源码和二进制发行包，
-不限制你自己编写的、调用 SDK 的脚本；`examples/` 和 `scripts/` 中的文件可以复制、改写，作为这类脚本的起点。
+SDK 采用 [PolyForm Strict 1.0.0 许可](LICENSE)。你可以复制和改写 `examples/` 和 `scripts/` 中的脚本，用于调用 SDK。
 
-评测图和清单可用于本地非商业评测，允许发表评测结果。再分发或商用须事先取得书面许可。[数据许可](data/LICENSE)
-
-使用场景所需的额外授权请向发布方取得。离线授权文件是技术上的功能许可，不代替商业合同。
-许可咨询请发邮件到 [miaoran@qhub.cn](mailto:miaoran@qhub.cn)，不要在 Issue 中上传客户授权文件。
+[数据许可](data/LICENSE)允许在本地开展非商业评测并发表结果。如需再分发数据或用于商业用途，请联系 [miaoran@qhub.cn](mailto:miaoran@qhub.cn) 获取书面许可。

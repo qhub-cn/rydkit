@@ -100,7 +100,7 @@ H3 与 U/WU 入口选出的任务共用“搜索 → Python 验证 → 提交”
 
 实验覆盖 16 类问题，每类选用一条规约路线。每类问题在 n1000、n3000、n5000、n7000 四个规模组中各取 10 张图，共 640 张图。项目内的 KaMIS 与 RydSAS 使用相同的 31 个算法入口、Python 验证器和每图 60 秒的简化预算。RydSAS 将总体顶点缩减率从 **23.50% 提高至 30.14%**，平均每图简化时间从 **54.40 秒降至 23.86 秒**，简化流程总耗时降低 **56.15%**。顶点缩减率按各图顶点数汇总，简化时间采用每次简化任务记录的完整耗时。[按规模汇总](../../assets/readme/reduction/by-scale.csv) · [统计口径](../../assets/readme/reduction/summary.json)
 
-给示例脚本传入 `--scale n1000 --limit 1`，即可用已安装的 SDK 简化其中一张 UDG 并求解其简化核。输出 CSV 的每一行都可对照同一实例的 `historical_kernel_vertices`（历史核顶点数）与 `kernel_vertices`（本次核顶点数）。[图和清单（ZIP）](../../data/RydSAS_16routes_640instances_UDG.zip) · [示例脚本](../../examples/run_rydkit_dataset.py) · [运行说明与数据使用条款](../../data/README.md#中文)
+给示例脚本传入 `--scale n1000 --limit 1`，即可用已安装的 SDK 简化其中一张 UDG 并求解其简化核。输出 CSV 的每一行都可对照同一实例的 `historical_kernel_vertices`（历史核顶点数）与 `kernel_vertices`（本次核顶点数）。[图和清单（ZIP）](../../data/RydSAS_16routes_640instances_UDG.zip) · [示例脚本](../../examples/run_rydkit_dataset.py) · [数据使用说明（英文）](../../data/README.md)
 
 ![四个规模组的 KaMIS 与 RydSAS 顶点缩减率和平均每图简化时间](../../assets/readme/reduction-performance-zh.png)
 
