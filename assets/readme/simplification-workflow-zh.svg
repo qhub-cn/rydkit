@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="248" viewBox="0 0 830 248" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">图简化流程</title>
+  <desc id="desc">从 UDG 或规约结果准备图和映射。调度器选择任务，搜索并在线验证候选变换，通过后提交。更新图与统计后返回调度。简化结束后，从原图独立重放证书，输出简化核与证书。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#485d70"/>
+    </marker>
+    <marker id="feedback" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#396b85"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC","Microsoft YaHei",sans-serif; text-anchor: middle; fill: #213748; }
+      .label { font-size: 18px; font-weight: 600; }
+      .detail { font-size: 14px; fill: #4a6071; }
+      .edge-label { font-size: 13px; fill: #435e72; }
+      .node { stroke-width: 1.4; }
+      .edge { fill: none; stroke: #485d70; stroke-width: 1.6; marker-end: url(#arrow); }
+      .return { fill: none; stroke: #396b85; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#feedback); }
+    </style>
+  </defs>
+  <rect width="830" height="248" rx="12" fill="#fff"/>
+  <g class="node">
+    <rect x="14" y="32" width="156" height="66" rx="9" fill="#f4f7fa" stroke="#9aabba"/>
+    <rect x="210" y="32" width="156" height="66" rx="9" fill="#edf3fa" stroke="#597fa0"/>
+    <rect x="458" y="32" width="156" height="66" rx="9" fill="#f4f7fa" stroke="#9aabba"/>
+    <rect x="654" y="32" width="162" height="66" rx="9" fill="#e9f5f1" stroke="#559483"/>
+    <rect x="210" y="164" width="156" height="66" rx="9" fill="#f4f8fc" stroke="#88a3b9"/>
+    <rect x="458" y="164" width="156" height="66" rx="9" fill="#f4f8fc" stroke="#88a3b9"/>
+  </g>
+  <g class="edge">
+    <path d="M170 65H207"/>
+    <path d="M366 65H455"/>
+    <path d="M614 65H651"/>
+    <path d="M270 98V161"/>
+    <path d="M366 197H455"/>
+  </g>
+  <path class="return" d="M536 164V136Q536 130 530 130H327Q321 130 321 124V101"/>
+  <g class="label">
+    <text x="92" y="61">准备图与映射</text>
+    <text x="288" y="61">规则调度</text>
+    <text x="536" y="61">独立重放</text>
+    <text x="735" y="61">输出简化结果</text>
+    <text x="288" y="193">搜索与在线验证</text>
+    <text x="536" y="193">更新图与统计</text>
+  </g>
+  <g class="detail">
+    <text x="92" y="83">UDG 或规约结果</text>
+    <text x="288" y="83">RydSAS / KaMIS</text>
+    <text x="536" y="83">从原图重放证书</text>
+    <text x="735" y="83">简化核与证书</text>
+    <text x="288" y="215">通过后提交变换</text>
+    <text x="536" y="215">记录进展与预算</text>
+  </g>
+  <g class="edge-label">
+    <text x="412" y="54">结束简化</text>
+    <text x="232" y="135">执行任务</text>
+    <text x="429" y="122">重新调度</text>
+  </g>
+</svg>

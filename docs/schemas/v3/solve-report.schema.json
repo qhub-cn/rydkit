@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "solve-report.schema.json",
+  "properties": {
+    "kind": {
+      "const": "solve_report"
+    },
+    "schema_version": {
+      "const": "v3"
+    },
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible",
+        "timeout",
+        "skipped",
+        "unknown",
+        "error"
+      ]
+    },
+    "has_solution": {
+      "type": "boolean"
+    },
+    "objective_value": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "elapsed_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "reason": {
+      "type": "string"
+    },
+    "diagnostics": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "status",
+    "has_solution",
+    "objective_value",
+    "elapsed_seconds",
+    "reason",
+    "diagnostics"
+  ]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the distribution version used in your work."
+type: software
+title: "Rydkit (Rydberg Toolkit)"
+authors:
+  - name: "Beijing Zhongke Liangshu Technology Co., Ltd"
+    city: Beijing
+    country: CN
+version: "0.1.0b1+licensed.4"
+repository-code: "https://github.com/qhub-cn/rydkit"

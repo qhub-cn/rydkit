@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kernel-solution.schema.json",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "kernel_solution"
+    },
+    "schema_version": {
+      "const": "v3"
+    },
+    "state_id": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "vertices": {
+      "$ref": "common.schema.json#/$defs/id_array"
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "state_id",
+    "vertices"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "$defs": {
+    "coordinate": {
+      "format": "udg-coordinate",
+      "maxLength": 17,
+      "minLength": 1,
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]{0,4}[1-9])?$",
+      "type": "string"
+    },
+    "id_array": {
+      "items": {
+        "$ref": "#/$defs/u64"
+      },
+      "maxItems": 16384,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "nonnegative_decimal": {
+      "format": "udg-nonnegative-decimal",
+      "maxLength": 16,
+      "minLength": 1,
+      "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{0,4}[1-9])?$",
+      "type": "string"
+    },
+    "positive_decimal": {
+      "format": "udg-positive-decimal",
+      "maxLength": 16,
+      "minLength": 1,
+      "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{0,4}[1-9])?$",
+      "type": "string"
+    },
+    "total_weight": {
+      "format": "udg-total-weight",
+      "maxLength": 20,
+      "minLength": 1,
+      "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{0,4}[1-9])?$",
+      "type": "string"
+    },
+    "u64": {
+      "format": "udg-u64",
+      "maxLength": 20,
+      "minLength": 1,
+      "pattern": "^(?:0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "vertex": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/u64"
+        },
+        "weight": {
+          "$ref": "#/$defs/nonnegative_decimal"
+        },
+        "x": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "y": {
+          "$ref": "#/$defs/coordinate"
+        }
+      },
+      "required": [
+        "id",
+        "weight",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    }
+  }
+}

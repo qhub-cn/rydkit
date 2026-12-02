@@ -1,0 +1,47 @@
+{
+  "batch": "2026-11-18_RydSAS_SCIP_e2e_repeats",
+  "arms": {
+    "A": "Original UDG + SCIP",
+    "B": "RydSAS kernel + SCIP"
+  },
+  "size_group": "n1000",
+  "pairs": 160,
+  "repeats_per_arm": 5,
+  "selection": "One route per problem, preferring WMIS for dual-route problems; ten instances per problem.",
+  "models": {
+    "WMIS": 100,
+    "QUBO": 50,
+    "Grid": 10
+  },
+  "solver": "SCIP 9.2.2 [LP solver: SoPlex 7.1.3]",
+  "ortools_version": "9.14.6206",
+  "threads": 1,
+  "solve_budget_seconds": 3600,
+  "timing": "Solver elapsed_seconds minus diagnostics.optimality_check_seconds. Includes modeling, SCIP and candidate checks with wrapper overhead. Excludes preprocessing, replay, solution recovery and additional CP-SAT optimality checks.",
+  "aggregation": "Take median of five times separately for each (instance, arm). Count those medians <= the threshold, regardless of final SDK status. Reduction per pair is 100*(1-B/A).",
+  "completion_counts_A_B": {
+    "10": [
+      35,
+      77
+    ],
+    "30": [
+      105,
+      125
+    ],
+    "60": [
+      122,
+      132
+    ]
+  },
+  "median_reduction_pct": 37.279782927778115,
+  "faster_pairs": 139,
+  "all_five_sdk_optimal": {
+    "A": 140,
+    "B": 141
+  },
+  "scip_raw_optimal_calls": 1600,
+  "sha256": {
+    "five-run-stage-times.csv": "9ce294eff391c921b4c566f3c25ec0e5342c9d153f7c222513b83cf2dbd843bf",
+    "instances-by-problem.csv": "fb4e2b71c2b705c365a7fdcee38d728eaf0a33bcf6b698e550d0b1925844b2e7"
+  }
+}

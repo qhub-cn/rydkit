@@ -1,0 +1,1556 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "certificate.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "certificate"
+    },
+    "schema_version": {
+      "const": "v3"
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 16384,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_ZERO"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_DOMINATED"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "replacement_id",
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FORCE_VERTEX"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cliques": {
+                    "items": {
+                      "items": {
+                        "$ref": "common.schema.json#/$defs/u64"
+                      },
+                      "maxItems": 16384,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "maxItems": 16384,
+                    "type": "array"
+                  },
+                  "upper_bound": {
+                    "$ref": "common.schema.json#/$defs/total_weight"
+                  }
+                },
+                "required": [
+                  "cliques",
+                  "upper_bound"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "COMPONENT_EXACT"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "component_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "selected_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "component_ids",
+                  "selected_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cliques": {
+                    "items": {
+                      "items": {
+                        "$ref": "common.schema.json#/$defs/u64"
+                      },
+                      "maxItems": 16384,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "maxItems": 16384,
+                    "type": "array"
+                  },
+                  "upper_bound": {
+                    "$ref": "common.schema.json#/$defs/total_weight"
+                  }
+                },
+                "required": [
+                  "cliques",
+                  "upper_bound"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "BRANCH_CONVERGENCE"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "keep_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "keep_ids",
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cliques": {
+                    "items": {
+                      "items": {
+                        "$ref": "common.schema.json#/$defs/u64"
+                      },
+                      "maxItems": 16384,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "maxItems": 16384,
+                    "type": "array"
+                  },
+                  "upper_bound": {
+                    "$ref": "common.schema.json#/$defs/total_weight"
+                  }
+                },
+                "required": [
+                  "cliques",
+                  "upper_bound"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "LOCAL_EQUIVALENCE"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "delete_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "region_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "delete_ids",
+                  "region_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "boundary_states": {
+                    "items": {
+                      "$ref": "#/$defs/boundary_state"
+                    },
+                    "maxItems": 16384,
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "boundary_states"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_UNCONFINED"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "exchange_ids": {
+                    "$ref": "#/$defs/id_list",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "exchange_ids"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_BASIC_SINGLE_EDGE"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_EXTENDED_SINGLE_EDGE"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "delete_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id",
+                  "delete_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FORCE_ALMOST_TWIN"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_WEIGHTED_UNCONFINED"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "exchange_ids": {
+                    "$ref": "#/$defs/id_list",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "exchange_ids"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FORCE_HEAVY_SET"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "selected_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 3,
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "selected_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FORCE_VERTEX_EXACT"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_NEIGHBORHOOD_EXACT"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FORCE_TWO_VERTEX_NEIGHBORHOOD"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "selected_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "selected_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "DELETE_EXTENDED_UNCONFINED_EXACT"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "exchange_ids": {
+                    "$ref": "#/$defs/id_list",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "exchange_ids"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FORCE_UNCOVERED"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mirror_steps": {
+                    "type": "array",
+                    "maxItems": 16384,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "parent_id",
+                        "mirror_id"
+                      ],
+                      "properties": {
+                        "parent_id": {
+                          "$ref": "common.schema.json#/$defs/u64"
+                        },
+                        "mirror_id": {
+                          "$ref": "common.schema.json#/$defs/u64"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "mirror_steps"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FIX_ONE_VERTEX_CUT"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "component_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "selected_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "component_ids",
+                  "selected_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FORCE_CRITICAL_WEIGHT"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "selected_ids": {
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "maxItems": 16384,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "selected_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "flow_edges": {
+                    "type": "array",
+                    "maxItems": 4000000,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "left_id",
+                        "right_id",
+                        "amount"
+                      ],
+                      "properties": {
+                        "left_id": {
+                          "$ref": "common.schema.json#/$defs/u64"
+                        },
+                        "right_id": {
+                          "$ref": "common.schema.json#/$defs/u64"
+                        },
+                        "amount": {
+                          "$ref": "common.schema.json#/$defs/total_weight"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "flow_edges"
+                ]
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_DEGREE_ONE"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "enum": [
+                  "FOLD_TRIANGLE",
+                  "FOLD_SIMPLICIAL_WEIGHT_TRANSFER"
+                ]
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_CYCLE4"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cycle_ids": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "cycle_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_CYCLE5"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cycle_ids": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "cycle_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_CYCLE6"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cycle_ids": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "cycle_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_ONE_VERTEX_CUT"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "component_ids": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/u64"
+                    },
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "uniqueItems": true
+                  },
+                  "selected_ids": {
+                    "$ref": "common.schema.json#/$defs/id_array"
+                  },
+                  "keep_ids": {
+                    "$ref": "common.schema.json#/$defs/id_array"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "component_ids",
+                  "selected_ids",
+                  "keep_ids"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_FALSE_TWIN_UDG"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_NEIGHBORHOOD_UDG"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_VSHAPE_UDG"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "base_state_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "rule_type": {
+                "const": "FOLD_WEIGHTED_FUNNEL_UDG"
+              },
+              "rule_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertex_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  },
+                  "replacement_id": {
+                    "$ref": "common.schema.json#/$defs/u64"
+                  }
+                },
+                "required": [
+                  "vertex_id",
+                  "replacement_id"
+                ]
+              },
+              "proof_payload": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "step_index",
+              "base_state_id",
+              "rule_type",
+              "rule_payload",
+              "proof_payload"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "steps"
+  ],
+  "$defs": {
+    "boundary_state": {
+      "additionalProperties": false,
+      "properties": {
+        "after_cliques": {
+          "$ref": "#/$defs/clique_list"
+        },
+        "after_selected_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "after_upper_bound": {
+          "$ref": "common.schema.json#/$defs/total_weight"
+        },
+        "before_cliques": {
+          "$ref": "#/$defs/clique_list"
+        },
+        "before_selected_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "before_upper_bound": {
+          "$ref": "common.schema.json#/$defs/total_weight"
+        },
+        "selected_boundary_ids": {
+          "$ref": "#/$defs/id_list"
+        }
+      },
+      "required": [
+        "after_cliques",
+        "after_selected_ids",
+        "after_upper_bound",
+        "before_cliques",
+        "before_selected_ids",
+        "before_upper_bound",
+        "selected_boundary_ids"
+      ],
+      "type": "object"
+    },
+    "clique_list": {
+      "items": {
+        "items": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "maxItems": 16384,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "maxItems": 16384,
+      "type": "array"
+    },
+    "id_list": {
+      "items": {
+        "$ref": "common.schema.json#/$defs/u64"
+      },
+      "maxItems": 16384,
+      "type": "array",
+      "uniqueItems": true
+    }
+  }
+}

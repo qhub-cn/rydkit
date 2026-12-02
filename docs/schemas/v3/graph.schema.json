@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "graph.schema.json",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "udg_graph"
+    },
+    "radius": {
+      "$ref": "common.schema.json#/$defs/positive_decimal"
+    },
+    "schema_version": {
+      "const": "v3"
+    },
+    "vertices": {
+      "items": {
+        "$ref": "common.schema.json#/$defs/vertex"
+      },
+      "maxItems": 16384,
+      "type": "array"
+    }
+  },
+  "required": [
+    "kind",
+    "radius",
+    "schema_version",
+    "vertices"
+  ],
+  "type": "object"
+}

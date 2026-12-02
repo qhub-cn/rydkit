@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "decoded-problem-solution.schema.json",
+  "properties": {
+    "kind": {
+      "const": "decoded_problem_solution"
+    },
+    "schema_version": {
+      "const": "v3"
+    },
+    "solution": {},
+    "objective_value": {},
+    "feasible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "validation_results": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "solution",
+    "objective_value",
+    "feasible",
+    "validation_results"
+  ]
+}

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.whl
+compiled.json
+kernel.json
+solution.json
+report.json
+decoded.json
+
+# Private trial delivery files and customer authorization
+/dist/licensed/
+customer-license*.json
+
+# Local documentation check
+/scripts/check_docs.py

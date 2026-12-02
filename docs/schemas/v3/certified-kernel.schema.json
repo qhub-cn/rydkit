@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "certified-kernel.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "certified_kernel"
+    },
+    "schema_version": {
+      "const": "v3"
+    },
+    "original_graph": {
+      "$ref": "graph.schema.json"
+    },
+    "state_id": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "offset": {
+      "$ref": "common.schema.json#/$defs/total_weight"
+    },
+    "simplified_graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vertex_ids": {
+          "$ref": "common.schema.json#/$defs/id_array"
+        },
+        "weights": {
+          "type": "array",
+          "maxItems": 16384,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "vertex_id": {
+                "$ref": "common.schema.json#/$defs/u64"
+              },
+              "weight": {
+                "$ref": "common.schema.json#/$defs/total_weight"
+              }
+            },
+            "required": [
+              "vertex_id",
+              "weight"
+            ]
+          }
+        }
+      },
+      "required": [
+        "vertex_ids",
+        "weights"
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "original_graph",
+    "state_id",
+    "offset",
+    "simplified_graph"
+  ]
+}

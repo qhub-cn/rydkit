@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "compiled-problem.schema.json",
+  "properties": {
+    "kind": {
+      "const": "compiled_problem"
+    },
+    "schema_version": {
+      "const": "v3"
+    },
+    "sdk_version": {
+      "type": "string"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "object"
+        },
+        "pipeline": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "route_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coordinate_scale": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contract": {
+          "enum": [
+            "v1",
+            "v2"
+          ]
+        },
+        "mapping": {
+          "type": "object"
+        },
+        "reduction_config": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_preprocessing": {
+                  "type": "boolean"
+                },
+                "reduction_simplification": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "source_preprocessing",
+                "reduction_simplification"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "pipeline",
+        "route_id",
+        "route_status",
+        "coordinate_scale",
+        "contract",
+        "mapping"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "contract": {
+              "const": "v1"
+            }
+          },
+          "not": {
+            "required": [
+              "reduction_config"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "contract": {
+              "const": "v2"
+            }
+          },
+          "required": [
+            "reduction_config"
+          ]
+        }
+      ]
+    },
+    "kernel": {
+      "$ref": "certified-kernel.schema.json"
+    },
+    "certificate": {
+      "$ref": "certificate.schema.json"
+    },
+    "statistics": {
+      "type": "object"
+    },
+    "stop_reason": {
+      "enum": [
+        "fixed_point",
+        "requested_stop",
+        "incomplete_coverage",
+        "empty_kernel",
+        "resource_limit",
+        "cancelled",
+        "candidate_rejected"
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "sdk_version",
+    "context",
+    "kernel",
+    "certificate",
+    "statistics",
+    "stop_reason"
+  ]
+}

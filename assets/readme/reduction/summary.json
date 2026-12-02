@@ -1,0 +1,58 @@
+{
+  "KaMIS_v1.1": {
+    "graphs": 640,
+    "original_vertices": 2563668,
+    "kernel_vertices": 1961080,
+    "vertex_reduction_pct": 23.50491561309811,
+    "total_seconds": 34816.57262296864,
+    "mean_seconds": 54.400894723388504
+  },
+  "RydSAS": {
+    "graphs": 640,
+    "original_vertices": 2563668,
+    "kernel_vertices": 1790865,
+    "vertex_reduction_pct": 30.144425877297685,
+    "total_seconds": 15268.330925481918,
+    "mean_seconds": 23.856767071065498
+  },
+  "problem_categories": 16,
+  "routes": 16,
+  "graphs_per_strategy": 640,
+  "size_groups": [
+    "n1000",
+    "n3000",
+    "n5000",
+    "n7000"
+  ],
+  "graphs_per_problem_per_scale": 10,
+  "route_counts": {
+    "WMIS": 10,
+    "QUBO": 5,
+    "Direct Grid": 1
+  },
+  "selection": "Keep WMIS for problems with both WMIS and QUBO; retain other routes.",
+  "excluded_qubo_problems": [
+    "Maximum Clique",
+    "Vertex Cover",
+    "Set Packing",
+    "Exact Cover",
+    "Exact Hitting Set",
+    "Three-Dimensional Matching"
+  ],
+  "vertex_aggregation": "100 * (1 - sum(kernel_vertices) / sum(original_vertices))",
+  "time_definition": "Historical simplification-only result.elapsed_seconds, including search, graph updates, verification and surrounding workflow handling; no solving.",
+  "time_saving_pct": 56.146370032387004,
+  "reduction_improvement_percentage_points": 6.639510264199576,
+  "source_data": "instances-by-problem.csv",
+  "source_sha256": "50b19c0f81295c97f94a80061faaf138c9f56e45d568dec609dfff3e1f1d81f5",
+  "simplification_budget_seconds": 60,
+  "algorithm_entries": 31,
+  "verification": "Python",
+  "benchmark_rerun": false,
+  "baseline": "Project KaMIS scheduling configuration, not the standalone KaMIS executable.",
+  "provenance": "Per-record source_sha256 identifies the historical result files.",
+  "limitations": [
+    "Historical measurements; no new benchmark run.",
+    "Uniform hardware and concurrency metadata is not available for all batches."
+  ]
+}
