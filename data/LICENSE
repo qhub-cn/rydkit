@@ -1,0 +1,22 @@
+RydSAS evaluation dataset license
+Copyright © 2026 Beijing Zhongke Liangshu Technology Co., Ltd.
+
+These terms apply to the 640 unit disk graphs and the instance manifest
+(retained-instances.csv) in RydSAS_16routes_640instances_UDG.zip.
+
+You may download the dataset, use it locally for noncommercial evaluation,
+and publish the results of those evaluations. Redistributing any of the
+dataset (including individual graphs or the manifest), or using it for
+commercial purposes, requires prior written permission from Beijing Zhongke
+Liangshu Technology Co., Ltd. Contact miaoran@qhub.cn to request permission.
+
+RydSAS 评测数据许可
+版权所有 © 2026 Beijing Zhongke Liangshu Technology Co., Ltd.
+
+本许可适用于 RydSAS_16routes_640instances_UDG.zip 中的 640 张单位圆盘图和
+实例清单（retained-instances.csv）。
+
+你可以下载数据，在本地开展非商业评测，并发表评测结果。如需再分发全部或部分
+数据（包括单张图或清单），或将数据用于商业用途，请事先取得
+Beijing Zhongke Liangshu Technology Co., Ltd. 的书面许可。
+授权联系邮箱为 miaoran@qhub.cn。

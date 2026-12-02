@@ -12,5 +12,8 @@ decoded.json
 /dist/licensed/
 customer-license*.json
 
+# Full local benchmark archive
+/RydSAS_16routes_640instances.zip
+
 # Local documentation check
 /scripts/check_docs.py

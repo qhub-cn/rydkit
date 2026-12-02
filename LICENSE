@@ -11,6 +11,9 @@ scripts and programs that you write yourself to call the SDK. The files in
 examples/ and scripts/ of this repository may be copied and adapted as
 starting points for such scripts.
 
+The RydSAS evaluation graphs and instance manifest in data/ are licensed
+separately under the terms in data/LICENSE.
+
 --------------------------------------------------------------------------
 
 # PolyForm Strict License 1.0.0

@@ -180,6 +180,8 @@ The benchmark covered **640 graphs** in four size groups (n1000, n3000, n5000 an
 
 Both configurations use the same 31 algorithm entries, rule parameters and Python verifier, with a 60-second simplification budget per graph. Vertex reduction is calculated from pooled counts as `1 − total kernel vertices / total original vertices`. Simplification time covers the full recorded run, including search, graph updates, verification and associated overhead. See the [summary by size](assets/readme/reduction/by-scale.csv), [summary by problem](assets/readme/reduction/by-problem.csv) and [statistical definitions](assets/readme/reduction/summary.json).
 
+To evaluate your SDK on the same inputs, run the example on a graph and compare its kernel vertex count with the historical value in the manifest. [640 UDGs and manifest (ZIP)](data/RydSAS_16routes_640instances_UDG.zip) · [Example script](examples/run_rydkit_dataset.py) · [Instructions and data terms](data/README.md#english)
+
 #### Solving performance
 
 The SCIP experiment used the same routes and **160 paired n1000 instances**, with 10 pairs per problem class. In each of five runs per instance, SCIP solved the original graph and the RydSAS kernel generated in that run using identical settings.
@@ -235,11 +237,13 @@ Use the distribution version reported by `python -m rydkit --version`. For docum
 
 Copyright © 2026 Beijing Zhongke Liangshu Technology Co., Ltd., the licensor.
 
-This repository provides documentation and examples; the core engine is distributed
+This repository provides documentation, examples and evaluation data. The core engine is distributed
 separately as a closed-source binary. The [PolyForm Strict 1.0.0](LICENSE) terms apply to
 the SDK source code and binary distributions. They do not restrict scripts you write
 yourself to call the SDK, and you may copy and adapt the files in `examples/` and
 `scripts/` as starting points for those scripts.
+
+The graphs and manifest are available for local noncommercial evaluation and publication of evaluation results. Redistribution and commercial use require prior written permission. [Dataset license](data/LICENSE)
 
 Obtain any additional authorization required for your use from the publisher.
 An offline license file is a technical authorization mechanism, not a commercial contract.

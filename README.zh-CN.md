@@ -178,6 +178,8 @@ conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --help
 
 两种配置使用相同的 31 个算法入口、规则参数和 Python 验证实现，每张图的简化预算设为 60 秒。顶点缩减率按汇总顶点数计算，即 `1 − 简化后顶点总数 / 原图顶点总数`；简化时间按每次任务的完整耗时统计，涵盖搜索、图更新、验证及相关处理。数据见[按规模汇总](assets/readme/reduction/by-scale.csv)、[按问题汇总](assets/readme/reduction/by-problem.csv)和[统计口径](assets/readme/reduction/summary.json)。
 
+要在同一批输入上评测当前 SDK，可先用示例脚本运行一张图，再对照清单查看该图的历史核顶点数。[640 张 UDG 和清单（ZIP）](data/RydSAS_16routes_640instances_UDG.zip) · [示例脚本](examples/run_rydkit_dataset.py) · [运行说明与数据使用条款](data/README.md#中文)
+
 #### 求解效果
 
 求解实验沿用上述规约路线，选取 **n1000 规模的 160 组配对实例**，每类问题 10 组。每个实例重复运行五次，每次均以相同参数分别用 SCIP 求解原图和当次生成的 RydSAS 简化核。
@@ -204,7 +206,7 @@ conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --help
 
 ## 文档
 
-中文版目前只有本页、[规约指南](docs/sdk/reductions.zh-CN.md)和[图简化指南](docs/sdk/simplification.zh-CN.md)，其余文档为英文。
+中文文档包括本页、[规约指南](docs/sdk/reductions.zh-CN.md)、[图简化指南](docs/sdk/simplification.zh-CN.md)和[评测数据使用说明](data/README.md#中文)。
 
 | 需求 | 指南或示例 |
 |---|---|
@@ -233,9 +235,11 @@ Beijing Zhongke Liangshu Technology Co., Ltd. *Rydkit (Rydberg Toolkit)* (0.1.0b
 
 版权所有 © 2026 Beijing Zhongke Liangshu Technology Co., Ltd.（许可方）。
 
-本仓库提供文档和示例，核心引擎以闭源二进制另行交付。
+本仓库提供文档、示例和评测数据，核心引擎以闭源二进制另行交付。
 [PolyForm Strict 1.0.0](LICENSE) 条款适用于 SDK 的源码和二进制发行包，
 不限制你自己编写的、调用 SDK 的脚本；`examples/` 和 `scripts/` 中的文件可以复制、改写，作为这类脚本的起点。
+
+评测图和清单可用于本地非商业评测，允许发表评测结果。再分发或商用须事先取得书面许可。[数据许可](data/LICENSE)
 
 使用场景所需的额外授权请向发布方取得。离线授权文件是技术上的功能许可，不代替商业合同。
 许可咨询请发邮件到 [miaoran@qhub.cn](mailto:miaoran@qhub.cn)，不要在 Issue 中上传客户授权文件。
