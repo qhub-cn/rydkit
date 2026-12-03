@@ -6,7 +6,7 @@ labels: ''
 assignees: ''
 ---
 
-<!-- Public issue. Keep licenses, fingerprints, private inputs and personal contact details private. Private steps continue by email at miaoran@qhub.cn after review. -->
+<!-- Public issue. Keep licenses, fingerprints, private inputs and personal contact details private. Private steps continue by email at qai@qhub.cn after review. -->
 
 - Intended use:
 - Problem type and approximate size:

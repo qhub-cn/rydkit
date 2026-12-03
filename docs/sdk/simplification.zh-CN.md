@@ -2,7 +2,7 @@
 
 图表为历史实验摘要，并非当前授权二进制的重新测量；[数据范围与清理说明](../../assets/readme/README.md).
 
-[文档首页](../README.md) · [论文与引用](publications.md) · [English](simplification.md)
+[文档首页](../README.md) · [English](simplification.md)
 
 图简化利用局部结构与权重关系，通过删除、固定、折叠和权重转移缩小 UDG，为后续求解减少变量与冲突约束，并保存解恢复记录。
 
@@ -61,7 +61,7 @@ Rydkit 的简化目标是单位圆盘图（Unit Disk Graph，UDG）上的最大�
 
 项目内的 KaMIS 配置按预设优先级扫描规则，并为每条规则维护待检查顶点。变换成功后标记受影响区域；当前批次完成后，若有简化进展，就从优先级序列的开头继续。整轮无进展或预算用完时结束。
 
-自定义算法子集沿用 KaMIS 的优先级顺序；删除与权重变化决定后续复查范围。
+自定义算法子集沿用 KaMIS 的优先级顺序；删除与权重变化决定后续复查范围。[KaMIS 参考实现，版本 `2e4b386`](https://github.com/KarlsruheMIS/KaMIS/blob/2e4b3861b8063f05e8520434b97ce59e21ca49e7/wmis/lib/mis/kernel/branch_and_reduce_algorithm.cpp)
 
 ### RydSAS：基础层优先，再安排探索
 
@@ -286,15 +286,6 @@ decoded = rk.decode(loaded, result.solution)
 ```
 
 `compiled.json` 保存完整上下文、核、证书和统计；`kernel.json` 用于向求解器提供核。加载 `CompiledProblem` 时会重建上下文并独立重放证书，后续可以继续求解或解码。
-
-## 调度参考文献
-
-1. Sebastian Lamm, Christian Schulz, Darren Strash, Robert Williger, Huashuo Zhang.
-   [Exactly Solving the Maximum Weight Independent Set Problem on Large Real-World Graphs](https://doi.org/10.1137/1.9781611975499.12).
-   ALENEX 2019, pp. 144–158. 调度参考第 4.1 节 *Incremental Reductions*。
-   [arXiv:1810.10834](https://arxiv.org/abs/1810.10834)。
-2. KaMIS（Karlsruhe Maximum Independent Sets）：[项目仓库](https://github.com/KarlsruheMIS/KaMIS)；
-   [内核化调度参考源码](https://github.com/KarlsruheMIS/KaMIS/blob/2e4b3861b8063f05e8520434b97ce59e21ca49e7/wmis/lib/mis/kernel/branch_and_reduce_algorithm.cpp)，参考版本 `2e4b386`。
 
 ## 进一步阅读
 

@@ -1,6 +1,6 @@
 # 问题归约
 
-[文档首页](../README.md) · [如何引用本项目](publications.md#citing-this-project) · [English](reductions.md)
+[文档首页](../README.md) · [English](reductions.md)
 
 公开 SDK/CLI 支持 **58 类问题、75 条完整单位圆盘图（UDG, Unit Disk Graph）归约路线**。按构图所用的中间模型，归约分为加权最大独立集（WMIS, Weighted Maximum Independent Set）、二次无约束二元优化（QUBO, Quadratic Unconstrained Binary Optimization）和专用几何构造三类。同一问题可按需选择不同的归约路线。
 
@@ -232,7 +232,6 @@ $$Q(x) = -11x_0 - 10x_1 - 10x_2 - 11x_3 + 6(x_0x_1 + x_1x_2 + x_2x_3) + 8(x_0x_2
 
 * **调用与解码**：`rk.reduce` 保存选定路线、中间模型、变量映射与目标偏移。取得简化核的解后，`rk.decode` 先还原图上顶点选择，再调用路线解码器。原问题可行性见 `DecodedSolution.feasible`，最终目标值以还原后的重算结果为准。
 * **实验状态与测试范围**：当前目录中的路线均标记为 `experimental`。内部测试提供有限规模实例的回归与验收检查，测试源码不在本仓库交付；一般性的正确性证明需针对满足前置条件的所有输入建立目标值对应与解恢复性质。
-* 逻辑归约、Ising 编码和单位圆盘图构造的文献见[算法依据及参考文献](publications.md#algorithm-references)。
 
 > **验证边界**：归约构造成功仅表示结构与接口检查通过，不代表已通过有限规模精确验证或获得数学认证。内部测试可以分别求解有限规模的源问题、中间模型与目标 UDG 作比较，但这不属于常规归约流程，也不能替代一般性证明。
 
@@ -260,8 +259,6 @@ decoded = rk.decode(compiled, solved.solution)
 print("UDG 顶点集:", solved.solution.vertices)
 print("解码结果:", decoded.solution)
 ```
-
-内部证明文档不随本仓库交付。项目论文进展见[如何引用本项目](publications.md#citing-this-project)。
 
 ## 支持的问题
 

@@ -2,7 +2,7 @@
 
 Figures summarize historical experiments, not new measurements of the licensed binary; [data scope and sanitization](../../assets/readme/README.md).
 
-[Documentation](../README.md) · [Papers and citations](publications.md) · [中文](simplification.zh-CN.md)
+[Documentation](../README.md) · [中文](simplification.zh-CN.md)
 
 Graph simplification uses local structure and weights to shrink a UDG through deletion, fixing, folding and weight transfer. It reduces variables and conflict constraints for subsequent solving while retaining solution-recovery records.
 
@@ -61,7 +61,7 @@ After simplification, replay the certificate from the original graph to reconstr
 
 The project's KaMIS configuration scans rules in predefined priority order and maintains roots to check for each rule. Successful transformations mark affected regions. After a batch makes progress, scheduling returns to the highest-priority rule; a round without progress or an exhausted budget ends execution.
 
-Custom algorithm subsets retain the KaMIS priority order. Deletions and weight changes determine the next recheck scope.
+Custom algorithm subsets retain the KaMIS priority order. Deletions and weight changes determine the next recheck scope. [KaMIS reference implementation, commit `2e4b386`](https://github.com/KarlsruheMIS/KaMIS/blob/2e4b3861b8063f05e8520434b97ce59e21ca49e7/wmis/lib/mis/kernel/branch_and_reduce_algorithm.cpp)
 
 ### RydSAS: base rules first, then exploration
 
@@ -286,15 +286,6 @@ decoded = rk.decode(loaded, result.solution)
 ```
 
 `compiled.json` stores context, kernel, certificate and statistics; `kernel.json` exports the kernel for solving. Loading a `CompiledProblem` reconstructs the context and independently replays the certificate before further solving or decoding.
-
-## Scheduling references
-
-1. Sebastian Lamm, Christian Schulz, Darren Strash, Robert Williger, Huashuo Zhang.
-   [Exactly Solving the Maximum Weight Independent Set Problem on Large Real-World Graphs](https://doi.org/10.1137/1.9781611975499.12).
-   ALENEX 2019, pp. 144–158. Scheduling follows Section 4.1, *Incremental Reductions*.
-   [arXiv:1810.10834](https://arxiv.org/abs/1810.10834).
-2. KaMIS (Karlsruhe Maximum Independent Sets): [project repository](https://github.com/KarlsruheMIS/KaMIS);
-   [kernelization scheduling reference code](https://github.com/KarlsruheMIS/KaMIS/blob/2e4b3861b8063f05e8520434b97ce59e21ca49e7/wmis/lib/mis/kernel/branch_and_reduce_algorithm.cpp), reference commit `2e4b386`.
 
 ## Further reading
 

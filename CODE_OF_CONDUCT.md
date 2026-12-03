@@ -18,7 +18,7 @@ This code applies to the project's issues and any other space the maintainers ma
 
 ## Reporting and enforcement
 
-Report a problem by email to [miaoran@qhub.cn](mailto:miaoran@qhub.cn). Reports are kept confidential. The maintainers may edit or remove content, lock a discussion, or block a participant from the repository when this code is broken, and they will explain the reason where that is practical.
+Report a problem by email to [qai@qhub.cn](mailto:qai@qhub.cn). Reports are kept confidential. The maintainers may edit or remove content, lock a discussion, or block a participant from the repository when this code is broken, and they will explain the reason where that is practical.
 
 ## Attribution
 

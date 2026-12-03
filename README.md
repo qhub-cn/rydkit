@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Overview](#overview) · [Quick start](#quick-start) · [Results](#selected-results) · [Papers](docs/sdk/publications.md) · [Documentation](#documentation) · [Citation](#citation)
+[Overview](#overview) · [Quick start](#quick-start) · [Results](#selected-results) · [Documentation](#documentation) · [Citation](#citation)
 
 ## Overview
 
@@ -22,7 +22,7 @@ Use the built-in solvers or import a candidate from an external solver.
 ### [Request a trial and activate your offline license](docs/trial.md)
 
 1. **Request a trial and install the SDK.** Once your request is approved, the publisher sends you the wheel, dependency constraints, and checksum manifest. Follow the [installation guide](docs/install.md) to verify the files and install the SDK.
-2. **Register your device.** On the machine that will run the SDK, use the same system account and Python environment to run `python -m rydkit fingerprint > registration.json`. Email `registration.json`, the SDK distribution version, the features you need, and the requested trial duration privately to [miaoran@qhub.cn](mailto:miaoran@qhub.cn).
+2. **Register your device.** On the machine that will run the SDK, use the same system account and Python environment to run `python -m rydkit fingerprint > registration.json`. Email `registration.json`, the SDK distribution version, the features you need, and the requested trial duration privately to [qai@qhub.cn](mailto:qai@qhub.cn).
 3. **Load your license.** When you receive the license file, set `RYDKIT_LICENSE_FILE` to its absolute path in the environment that runs the SDK, for example `export RYDKIT_LICENSE_FILE=/absolute/path/to/customer-license.json`.
 4. **Verify licensed access.** For a full-feature trial, run `python examples/end_to_end.py` from the repository root. The example passes when it prints `feasible: True` and `objective: 2`. [More acceptance examples](docs/trial.md#acceptance)
 
@@ -227,7 +227,7 @@ The [artifact format index](docs/schemas/README.md) links each saved artifact to
 
 Beijing Zhongke Liangshu Technology Co., Ltd. *Rydkit (Rydberg Toolkit)* (0.1.0b1+licensed.4) [software]. Beijing, China. [Project repository](https://github.com/qhub-cn/rydkit).
 
-Use the distribution version reported by `python -m rydkit --version`. For documentation or figures, also record the documentation commit from `git rev-parse HEAD`. Machine-readable metadata is in [CITATION.cff](CITATION.cff). See [project papers and references](docs/sdk/publications.md) for publication status.
+Use the distribution version reported by `python -m rydkit --version`. For documentation or figures, also record the documentation commit from `git rev-parse HEAD`. Machine-readable metadata is in [CITATION.cff](CITATION.cff).
 
 ## License
 
@@ -235,4 +235,4 @@ Copyright © 2026 Beijing Zhongke Liangshu Technology Co., Ltd.
 
 The SDK uses the [PolyForm Strict 1.0.0 license](LICENSE). You may copy and adapt the scripts in `examples/` and `scripts/` for use with the SDK.
 
-The [dataset license](data/LICENSE) permits local noncommercial evaluation and publication of results. For redistribution or commercial use, request written permission from [miaoran@qhub.cn](mailto:miaoran@qhub.cn).
+The [dataset license](data/LICENSE) permits local noncommercial evaluation and publication of results. For redistribution or commercial use, request written permission from [qai@qhub.cn](mailto:qai@qhub.cn).

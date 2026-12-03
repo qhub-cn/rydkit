@@ -6,7 +6,7 @@ The maintainers handle changes to the SDK, examples, documentation and translati
 - **Installation or SDK problems.** Describe how to reproduce the problem using the details below. [File a bug report](https://github.com/qhub-cn/rydkit/issues/new?template=bug-report.md).
 - **SDK access.** Follow the application and private delivery steps in the [trial guide](docs/trial.md).
 - **Security problems.** Do not open a public issue; follow the [security policy](SECURITY.md).
-- **Private matters.** For license files, machine fingerprints, private inputs or contact details, email [miaoran@qhub.cn](mailto:miaoran@qhub.cn).
+- **Private matters.** For license files, machine fingerprints, private inputs or contact details, email [qai@qhub.cn](mailto:qai@qhub.cn).
 
 ## Reporting an SDK problem
 

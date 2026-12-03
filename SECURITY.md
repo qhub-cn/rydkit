@@ -6,7 +6,7 @@ Security fixes are provided for the current trial distribution, `0.1.0b1+license
 
 ## Reporting a vulnerability
 
-Report suspected vulnerabilities by email to [miaoran@qhub.cn](mailto:miaoran@qhub.cn). Please do not open a public issue, and do not publish details until the maintainers have replied.
+Report suspected vulnerabilities by email to [qai@qhub.cn](mailto:qai@qhub.cn). Please do not open a public issue, and do not publish details until the maintainers have replied.
 
 Include:
 

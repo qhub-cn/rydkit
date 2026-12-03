@@ -1,6 +1,6 @@
 # Problem reductions
 
-[Documentation](../README.md) · [Citing this project](publications.md#citing-this-project) · [中文](reductions.zh-CN.md)
+[Documentation](../README.md) · [中文](reductions.zh-CN.md)
 
 The public SDK/CLI supports **58 problem types and 75 complete unit disk graph (UDG) reduction routes**. Routes are grouped by their construction model: weighted maximum independent set (WMIS), quadratic unconstrained binary optimization (QUBO), and dedicated geometry. A problem can offer several reduction routes.
 
@@ -230,7 +230,6 @@ Each route must define candidate encoding, the relationship between source objec
 
 * **Invocation and decoding:** `rk.reduce` records the route, intermediate models, variable mappings and objective offsets. Given a kernel solution, `rk.decode` restores graph selections before applying the route decoder. Inspect `DecodedSolution.feasible` for source feasibility and use the recomputed source objective as the final value.
 * **Experimental status and test scope:** all catalog routes are marked `experimental`. Internal tests provide regression and acceptance checks on bounded instances; their source is not distributed in this repository. A general correctness proof must establish objective correspondence and recovery for all inputs satisfying the route's assumptions.
-* For logical reductions, Ising encodings and unit disk graph constructions, see the [algorithm references](publications.md#algorithm-references).
 
 > **Verification boundary:** successful reduction construction means structural and interface checks passed; it does not establish bounded exact verification or mathematical certification. Internal tests can compare solutions of bounded source problems, intermediate models and target UDGs, but this is outside ordinary reduction and cannot replace a general proof.
 
@@ -258,8 +257,6 @@ decoded = rk.decode(compiled, solved.solution)
 print("UDG vertices:", solved.solution.vertices)
 print("Decoded solution:", decoded.solution)
 ```
-
-Private proof documents are not included here. For the status of the project's papers, see [Citing this project](publications.md#citing-this-project).
 
 ## Supported problems
 

@@ -34,6 +34,5 @@ Licensed builds are delivered privately to approved trial users; they are not pu
 - Add English and Chinese project introductions and availability information.
 - Document user-facing reduction, simplification, Python API and CLI workflows.
 - Include three interface examples for direct UDG input, end-to-end use and external solutions.
-- Record paper status without placeholder citations or unverified publication claims.
 - Provide a native wheel for evaluation on Ubuntu 24.04 x86_64 and CPython 3.11, with dependency constraints and checksums.
 - No engine source, proof document or full research reproduction bundle is released in this snapshot.

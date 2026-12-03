@@ -34,7 +34,7 @@ For installation, license or artifact errors, see [compatibility and troubleshoo
 ## Project and releases
 
 - [Figures and historical data](../assets/readme/README.md)
-- [Software citation, papers and references](sdk/publications.md)
+- [Software citation](../CITATION.cff)
 - [Report a documentation or SDK problem](../CONTRIBUTING.md)
 - [Security policy](../SECURITY.md) · [Code of conduct](../CODE_OF_CONDUCT.md)
 - [Changelog](../CHANGELOG.md)

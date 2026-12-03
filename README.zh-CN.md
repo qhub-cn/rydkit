@@ -4,7 +4,7 @@
 
 [English](README.md) · **简体中文**
 
-[项目概览](#项目概览) · [快速开始](#快速开始) · [代表性结果](#代表性结果) · [论文](docs/sdk/publications.md) · [文档](#文档) · [引用](#引用)
+[项目概览](#项目概览) · [快速开始](#快速开始) · [代表性结果](#代表性结果) · [文档](#文档) · [引用](#引用)
 
 ## 项目概览
 
@@ -21,7 +21,7 @@ Rydkit（Rydberg Toolkit）是一个 Python 工具包，将组合优化问题转
 ### [申请试用与离线授权](docs/trial.md)
 
 1. **申请并安装**。试用申请通过后，发布方会提供 wheel、依赖约束文件和校验清单。按[安装指南](docs/install.md)校验文件并安装 SDK。
-2. **登记设备**。在实际运行 SDK 的机器上，使用相同的系统账户和 Python 环境执行 `python -m rydkit fingerprint > registration.json`。将 `registration.json`、SDK 发行版本、所需功能和试用期限私下发送至 [miaoran@qhub.cn](mailto:miaoran@qhub.cn)。
+2. **登记设备**。在实际运行 SDK 的机器上，使用相同的系统账户和 Python 环境执行 `python -m rydkit fingerprint > registration.json`。将 `registration.json`、SDK 发行版本、所需功能和试用期限私下发送至 [qai@qhub.cn](mailto:qai@qhub.cn)。
 3. **加载许可证**。收到许可证后，在运行 SDK 的环境中设置 `RYDKIT_LICENSE_FILE`，使其指向许可证文件的绝对路径，例如 `export RYDKIT_LICENSE_FILE=/absolute/path/to/customer-license.json`。
 4. **验证授权**。全功能试用用户在仓库根目录运行 `python examples/end_to_end.py`。看到 `feasible: True` 和 `objective: 2` 即完成验收。[更多验收示例](docs/trial.md#acceptance)
 
@@ -224,7 +224,7 @@ conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit --help
 
 Beijing Zhongke Liangshu Technology Co., Ltd. *Rydkit (Rydberg Toolkit)* (0.1.0b1+licensed.4) [软件]. Beijing, China. [项目仓库](https://github.com/qhub-cn/rydkit).
 
-引用所用版本时，以 `python -m rydkit --version` 输出的发行版本为准。若引用文档中的算法说明或结果，同时记录 `git rev-parse HEAD` 输出的文档提交号。机器可读信息见 [CITATION.cff](CITATION.cff)。 项目论文进展见[论文与参考文献](docs/sdk/publications.md)。
+引用所用版本时，以 `python -m rydkit --version` 输出的发行版本为准。若引用文档中的算法说明或结果，同时记录 `git rev-parse HEAD` 输出的文档提交号。机器可读信息见 [CITATION.cff](CITATION.cff)。
 
 ## 许可证
 
@@ -232,4 +232,4 @@ Beijing Zhongke Liangshu Technology Co., Ltd. *Rydkit (Rydberg Toolkit)* (0.1.0b
 
 SDK 采用 [PolyForm Strict 1.0.0 许可](LICENSE)。你可以复制和改写 `examples/` 和 `scripts/` 中的脚本，用于调用 SDK。
 
-[数据许可](data/LICENSE)允许在本地开展非商业评测并发表结果。如需再分发数据或用于商业用途，请联系 [miaoran@qhub.cn](mailto:miaoran@qhub.cn) 获取书面许可。
+[数据许可](data/LICENSE)允许在本地开展非商业评测并发表结果。如需再分发数据或用于商业用途，请联系 [qai@qhub.cn](mailto:qai@qhub.cn) 获取书面许可。

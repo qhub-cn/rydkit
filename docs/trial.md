@@ -10,7 +10,7 @@ You may test protected features after the publisher approves your request and is
 Open a [trial request](https://github.com/qhub-cn/rydkit/issues/new?template=trial-request.md).
 The repository maintainer reviews it and replies in the issue. Private steps — delivery, machine
 fingerprints, license files and contact details — are handled by email at
-[miaoran@qhub.cn](mailto:miaoran@qhub.cn); you may also send the whole request to that address
+[qai@qhub.cn](mailto:qai@qhub.cn); you may also send the whole request to that address
 instead of opening a public issue. Include intended use, problem type and size, features, duration, OS, CPU architecture and Python version. Organization is optional. Keep licenses, fingerprints, private inputs and personal contact details out of the public issue.
 
 Supported trial platform: **Ubuntu 24.04 x86_64 with CPython 3.11**. The binary is a
@@ -26,7 +26,7 @@ Before setting a license path, save the registration request:
 conda run -n rydkit "$RYDKIT_PREFIX/bin/python" -m rydkit fingerprint > registration.json
 ~~~
 
-Email the registration file privately to [miaoran@qhub.cn](mailto:miaoran@qhub.cn). It identifies the registered device for issuance, renewal and recovery. When moving to a different machine, register it and request a replacement license.
+Email the registration file privately to [qai@qhub.cn](mailto:qai@qhub.cn). It identifies the registered device for issuance, renewal and recovery. When moving to a different machine, register it and request a replacement license.
 
 ## Delivery and authorization
 
@@ -76,7 +76,7 @@ the publisher rather than running a workflow that requires additional features.
 
 ## Renewal and feedback
 
-For expiry, machine changes or additional features, reply in the original request issue or email [miaoran@qhub.cn](mailto:miaoran@qhub.cn).
+For expiry, machine changes or additional features, reply in the original request issue or email [qai@qhub.cn](mailto:qai@qhub.cn).
 The publisher reviews and issues a replacement license; editing the signed file invalidates it.
 When reporting a bug, use the [feedback template](https://github.com/qhub-cn/rydkit/issues/new?template=bug-report.md)
 and include the version, environment, minimal safe input, expected output and actual error. Report solver status separately from source feasibility.
